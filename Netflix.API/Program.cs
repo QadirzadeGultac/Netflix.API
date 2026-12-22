@@ -1,0 +1,122 @@
+
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Netflix.API.Data;
+using Netflix.API.Repositories.CardData;
+using Netflix.API.Repositories.Profiles;
+using Netflix.API.Repositories.RefreshTokens;
+using Netflix.API.Repositories.SubscriptionPlans;
+using Netflix.API.Repositories.Users;
+using Netflix.API.Repositories.UserSubscriptions;
+using Netflix.API.Services.Jwt;
+using Netflix.API.Services.Profiles;
+using Netflix.API.Services.SubscriptionPlans;
+using Netflix.API.Services.Users;
+using Netflix.API.Services.UserSubscriptions;
+using System.Text;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Repositories
+builder.Services.AddScoped<UserRepository>();
+builder.Services.AddScoped<ProfileRepository>();
+builder.Services.AddScoped<RefreshTokenRepository>();
+builder.Services.AddScoped<SubscriptionPlanRepository>();
+builder.Services.AddScoped<UserSubscriptionRepository>();
+builder.Services.AddScoped<CardDataRepository>();
+
+
+// Services
+builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<ProfileService>();
+builder.Services.AddScoped<JwtService>();
+builder.Services.AddScoped<SubscriptionPlanService>();
+builder.Services.AddScoped<UserSubscriptionService>();
+
+
+// Database connection
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("DefaultConnection")
+    )
+);
+
+// JWT Authentication
+var jwtSettings = builder.Configuration.GetSection("Jwt");
+
+var key = Encoding.UTF8.GetBytes(jwtSettings["Key"]!);
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = jwtSettings["Issuer"],
+
+            ValidateAudience = true,
+            ValidAudience = jwtSettings["Audience"],
+
+            ValidateLifetime = true,
+
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(key),
+
+            ClockSkew = TimeSpan.Zero
+        };
+    });
+
+builder.Services.AddSwaggerGen(options =>
+{
+    options.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = Microsoft.OpenApi.Models.ParameterLocation.Header,
+        Description = "JWT token daxil edin."
+    });
+
+    options.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
+    {
+        {
+            new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+            {
+                Reference = new Microsoft.OpenApi.Models.OpenApiReference
+                {
+                    Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            Array.Empty<string>()
+        }
+    });
+});
+
+
+// Controllers
+builder.Services.AddControllers();
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+
+// Authentication mütl?q Authorization-dan ?vv?l olmal?d?r
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();

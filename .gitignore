@@ -1,0 +1,18 @@
+# Build
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Rider
+.idea/
+
+# Secrets
+appsettings.Development.json
+secrets.json
+
+# Environment
+.env
