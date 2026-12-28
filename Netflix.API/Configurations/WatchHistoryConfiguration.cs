@@ -23,9 +23,9 @@ namespace Netflix.API.Configurations
             builder.Property(h => h.LastWatchedAt).IsRequired();
 
             //Foreign Key
-            builder.HasOne(p => p.Profiles).WithMany(u => u.WatchHistory)
+            builder.HasOne(p => p.Profile).WithMany(u => u.WatchHistory)
                 .HasForeignKey(p => p.ProfileId).OnDelete(DeleteBehavior.Restrict);
-            builder.HasOne(p => p.Contents).WithMany(u => u.WatchHistory)
+            builder.HasOne(p => p.Content).WithMany(u => u.WatchHistory)
                 .HasForeignKey(p => p.ContentId).OnDelete(DeleteBehavior.Restrict);
             builder.HasOne(p => p.Episode).WithMany(u => u.WatchHistories)
                 .HasForeignKey(p => p.EpisodeId).OnDelete(DeleteBehavior.Restrict);

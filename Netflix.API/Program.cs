@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Netflix.API.Data;
+using Netflix.API.Models;
 using Netflix.API.Repositories.CardData;
 using Netflix.API.Repositories.ContentGenres;
 using Netflix.API.Repositories.Contents;
+using Netflix.API.Repositories.Episodes;
 using Netflix.API.Repositories.Genres;
 using Netflix.API.Repositories.Payments;
 using Netflix.API.Repositories.Profiles;
@@ -13,13 +15,20 @@ using Netflix.API.Repositories.RefreshTokens;
 using Netflix.API.Repositories.SubscriptionPlans;
 using Netflix.API.Repositories.Users;
 using Netflix.API.Repositories.UserSubscriptions;
+using Netflix.API.Repositories.WatchHistory;
+using Netflix.API.Repositories.Watchlist;
+using Netflix.API.Services.ContentGenres;
 using Netflix.API.Services.Contents;
+using Netflix.API.Services.Episodes;
+using Netflix.API.Services.Genres;
 using Netflix.API.Services.Jwt;
 using Netflix.API.Services.Payments;
 using Netflix.API.Services.Profiles;
 using Netflix.API.Services.SubscriptionPlans;
 using Netflix.API.Services.Users;
 using Netflix.API.Services.UserSubscriptions;
+using Netflix.API.Services.WatchHistory;
+using Netflix.API.Services.Watchlist;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -35,6 +44,11 @@ builder.Services.AddScoped<PaymentRepository>();
 builder.Services.AddScoped<ContentRepository>();
 builder.Services.AddScoped<ContentGenreRepository>();
 builder.Services.AddScoped<GenreRepository>();
+builder.Services.AddScoped<GenreRepository>();
+builder.Services.AddScoped<ContentGenreRepository>();
+builder.Services.AddScoped<WatchlistRepository>();
+builder.Services.AddScoped<EpisodeRepository>();
+builder.Services.AddScoped<WatchHistoryRepository>();
 
 // Services
 builder.Services.AddScoped<UserService>();
@@ -44,7 +58,11 @@ builder.Services.AddScoped<SubscriptionPlanService>();
 builder.Services.AddScoped<UserSubscriptionService>();
 builder.Services.AddScoped<PaymentService>();
 builder.Services.AddScoped<ContentService>();
-
+builder.Services.AddScoped<GenreService>();
+builder.Services.AddScoped<ContentGenreService>();
+builder.Services.AddScoped<WatchlistService>();
+builder.Services.AddScoped<EpisodeService>();
+builder.Services.AddScoped<WatchHistoryService>();
 
 // Database connection
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

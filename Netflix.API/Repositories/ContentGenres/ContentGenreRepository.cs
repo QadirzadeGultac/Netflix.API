@@ -30,6 +30,14 @@ namespace Netflix.API.Repositories.ContentGenres
             await _context.SaveChangesAsync();
         }
 
+        public async Task<List<Models.ContentGenres>> GetAllAsync()
+        {
+            return await _context.ContentGenres
+                .Include(x => x.Content)
+                .Include(x => x.Genre)
+                .ToListAsync();
+        }
+
         public async Task DeleteAsync(Models.ContentGenres contentGenres)
         {
             _context.ContentGenres.Remove(contentGenres);

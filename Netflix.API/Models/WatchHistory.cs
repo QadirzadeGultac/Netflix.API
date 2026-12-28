@@ -8,10 +8,10 @@
         public string? EpisodeId { get; set; }
         public int WatchedDurationSeconds { get; set; }
         public bool IsCompleted { get; set; }
-        public DateTime LastWatchedAt { get; set; }
+        public DateTime LastWatchedAt { get; set; } = DateTime.UtcNow;
 
-        public Profiles Profiles { get; set; } = null!;
-        public Contents Contents { get; set; } = null!;
+        public Profiles Profile { get; set; } = null!;
+        public Contents Content { get; set; } = null!;
         public Episode? Episode { get; set; }
 
     }

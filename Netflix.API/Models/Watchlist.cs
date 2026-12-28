@@ -1,6 +1,4 @@
-﻿using System.Reflection.Metadata;
-
-namespace Netflix.API.Models
+﻿namespace Netflix.API.Models
 {
     public class Watchlist
     {
