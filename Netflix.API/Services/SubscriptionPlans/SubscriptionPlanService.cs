@@ -48,7 +48,7 @@ namespace Netflix.API.Services.SubscriptionPlans
             return plans.Select(MapToResponseDto).ToList();
         }
 
-        public async Task<SubscriptionPlanResponseDto> GetByIdAsync(long id)
+        public async Task<SubscriptionPlanResponseDto> GetByIdAsync(string id)
         {
             var plan = await _planRepository.GetByIdAsync(id);
 
@@ -60,7 +60,7 @@ namespace Netflix.API.Services.SubscriptionPlans
             return MapToResponseDto(plan);
         }
 
-        public async Task<SubscriptionPlanResponseDto> UpdateAsync(long id,
+        public async Task<SubscriptionPlanResponseDto> UpdateAsync(string id,
             UpdateSubscriptionPlanDto dto)
         {
             var plan = await _planRepository.GetByIdAsync(id);
@@ -91,7 +91,7 @@ namespace Netflix.API.Services.SubscriptionPlans
             return MapToResponseDto(plan);
         }
 
-        public async Task DeleteAsync(long id)
+        public async Task DeleteAsync(string id)
         {
             var plan = await _planRepository.GetByIdAsync(id);
             if(plan == null)

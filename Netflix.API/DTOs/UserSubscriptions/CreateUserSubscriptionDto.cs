@@ -4,11 +4,11 @@ namespace Netflix.API.DTOs.UserSubscriptions
 {
     public class CreateUserSubscriptionDto
     {
-        [Range(1, long.MaxValue)]
-        public long PlanId { get; set; }
+        [Required]
+        public string PlanId { get; set; } = string.Empty;
 
-        [Range(1, long.MaxValue)]
-        public long CardDataId { get; set; }
+        [Required]
+        public string CardDataId { get; set; } = string.Empty;
 
         public bool AutoRenew { get; set; } = true;
     }

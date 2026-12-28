@@ -2,9 +2,9 @@
 {
     public class ContentGenres
     {
-        public long Id { get; set; }
-        public long ContentId { get; set; }
-        public long GenreId { get; set; }
+        public string Id { get; set; } = Guid.NewGuid().ToString();
+        public string ContentId { get; set; } = string.Empty;
+        public string GenreId { get; set; } = string.Empty;
 
         public Contents Content { get; set; } = null!;
         public Genres Genre { get; set; } = null!;

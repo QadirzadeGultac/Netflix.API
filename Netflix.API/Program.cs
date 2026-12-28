@@ -4,12 +4,18 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Netflix.API.Data;
 using Netflix.API.Repositories.CardData;
+using Netflix.API.Repositories.ContentGenres;
+using Netflix.API.Repositories.Contents;
+using Netflix.API.Repositories.Genres;
+using Netflix.API.Repositories.Payments;
 using Netflix.API.Repositories.Profiles;
 using Netflix.API.Repositories.RefreshTokens;
 using Netflix.API.Repositories.SubscriptionPlans;
 using Netflix.API.Repositories.Users;
 using Netflix.API.Repositories.UserSubscriptions;
+using Netflix.API.Services.Contents;
 using Netflix.API.Services.Jwt;
+using Netflix.API.Services.Payments;
 using Netflix.API.Services.Profiles;
 using Netflix.API.Services.SubscriptionPlans;
 using Netflix.API.Services.Users;
@@ -25,7 +31,10 @@ builder.Services.AddScoped<RefreshTokenRepository>();
 builder.Services.AddScoped<SubscriptionPlanRepository>();
 builder.Services.AddScoped<UserSubscriptionRepository>();
 builder.Services.AddScoped<CardDataRepository>();
-
+builder.Services.AddScoped<PaymentRepository>();
+builder.Services.AddScoped<ContentRepository>();
+builder.Services.AddScoped<ContentGenreRepository>();
+builder.Services.AddScoped<GenreRepository>();
 
 // Services
 builder.Services.AddScoped<UserService>();
@@ -33,6 +42,8 @@ builder.Services.AddScoped<ProfileService>();
 builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<SubscriptionPlanService>();
 builder.Services.AddScoped<UserSubscriptionService>();
+builder.Services.AddScoped<PaymentService>();
+builder.Services.AddScoped<ContentService>();
 
 
 // Database connection
@@ -45,7 +56,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // JWT Authentication
 var jwtSettings = builder.Configuration.GetSection("Jwt");
 
-var key = Encoding.UTF8.GetBytes(jwtSettings["Key"]!);
+var key = Encoding.UTF8.GetBytes(
+    builder.Configuration["Jwt:Key"]!
+);
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -99,9 +112,7 @@ builder.Services.AddSwaggerGen(options =>
 
 // Controllers
 builder.Services.AddControllers();
-
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 

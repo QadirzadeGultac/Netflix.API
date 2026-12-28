@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Netflix.API.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261221081356_AddRefreshTokensTable")]
-    partial class AddRefreshTokensTable
+    [Migration("20261224124433_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -27,11 +27,8 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.CardData", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
 
                     b.Property<string>("CardBrand")
                         .IsRequired()
@@ -60,8 +57,9 @@ namespace Netflix.API.Migrations
                         .HasMaxLength(4)
                         .HasColumnType("character varying(4)");
 
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -72,17 +70,16 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.ContentGenres", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<string>("ContentId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
-                    b.Property<long>("ContentId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long>("GenreId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("GenreId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -96,11 +93,8 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.Contents", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
 
                     b.Property<string>("AgeRating")
                         .IsRequired()
@@ -146,12 +140,10 @@ namespace Netflix.API.Migrations
                         .HasColumnType("character varying(500)");
 
                     b.Property<string>("TrailerUrl")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
                     b.Property<string>("VideoUrl")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
@@ -162,14 +154,12 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.Episode", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<long>("ContentId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("ContentId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -213,11 +203,8 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.Genres", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
 
                     b.Property<string>("Genre")
                         .IsRequired()
@@ -234,17 +221,15 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.Payments", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
 
                     b.Property<decimal>("Amount")
                         .HasColumnType("numeric");
 
-                    b.Property<long>("CardDataId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("CardDataId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("Currency")
                         .IsRequired()
@@ -264,8 +249,9 @@ namespace Netflix.API.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
 
-                    b.Property<long>("UserSubscriptionId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("UserSubscriptionId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -278,11 +264,8 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.Profiles", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
 
                     b.Property<string>("AvatarUrl")
                         .IsRequired()
@@ -305,8 +288,9 @@ namespace Netflix.API.Migrations
                         .HasMaxLength(4)
                         .HasColumnType("character varying(4)");
 
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -317,11 +301,8 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.RefreshTokens", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -337,8 +318,9 @@ namespace Netflix.API.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("character varying(64)");
 
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -349,11 +331,8 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.SubscriptionPlans", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
 
                     b.Property<string>("BillingCycle")
                         .IsRequired()
@@ -390,11 +369,8 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.UserSubscriptions", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
 
                     b.Property<bool>("AutoRenew")
                         .HasColumnType("boolean");
@@ -402,14 +378,16 @@ namespace Netflix.API.Migrations
                     b.Property<DateTime?>("CanceledAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<long>("CardDataId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("CardDataId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<long>("PlanId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("PlanId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("timestamp with time zone");
@@ -419,8 +397,9 @@ namespace Netflix.API.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
 
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -435,11 +414,8 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.Users", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -483,17 +459,15 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.WatchHistory", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<string>("ContentId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
-                    b.Property<long>("ContentId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long?>("EpisodeId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("EpisodeId")
+                        .HasColumnType("text");
 
                     b.Property<bool>("IsCompleted")
                         .HasColumnType("boolean");
@@ -501,8 +475,9 @@ namespace Netflix.API.Migrations
                     b.Property<DateTime>("LastWatchedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<long>("ProfileId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("ProfileId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<int>("WatchedDurationSeconds")
                         .HasColumnType("integer");
@@ -520,20 +495,19 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.Watchlist", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("AddedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<long>("ContentId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("ContentId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
-                    b.Property<long>("ProfileId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("ProfileId")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 

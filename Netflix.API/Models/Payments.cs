@@ -2,9 +2,9 @@
 {
     public class Payments
     {
-        public long Id { get; set; }
-        public long UserSubscriptionId { get; set; }
-        public long CardDataId { get; set; }
+        public string Id { get; set; } = Guid.NewGuid().ToString();
+        public string UserSubscriptionId { get; set; } = string.Empty;
+        public string CardDataId { get; set; } = string.Empty;
         public decimal Amount { get; set; }
         public string Currency { get; set; } = string.Empty;
         public string Status { get; set; } = string.Empty;

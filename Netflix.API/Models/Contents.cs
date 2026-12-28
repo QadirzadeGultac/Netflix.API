@@ -2,7 +2,7 @@
 {
     public class Contents
     {
-        public long Id { get; set; }
+        public string Id { get; set; } = Guid.NewGuid().ToString();
         public string Name { get; set; } = string.Empty;
         public string Descriptions { get; set; } = string.Empty;
         public string ContentType { get; set; } = string.Empty;
@@ -11,8 +11,8 @@
         public string AgeRating { get; set; } = string.Empty;
         public string Language { get; set; } = string.Empty;
         public string ThumbnailUrl { get; set; } = string.Empty;
-        public string? TrailerUrl { get; set; } = string.Empty;
-        public string? VideoUrl { get; set; } = string.Empty;
+        public string? TrailerUrl { get; set; }
+        public string? VideoUrl { get; set; }
         public decimal Rating { get; set; }
         public DateTime CreatedAt { get; set; }
 

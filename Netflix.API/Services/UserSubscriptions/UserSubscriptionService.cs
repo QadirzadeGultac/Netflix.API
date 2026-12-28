@@ -24,7 +24,7 @@ namespace Netflix.API.Services.UserSubscriptions
         }
 
 
-        public async Task<UserSubscriptionResponseDto> CreateAsync(long userId, CreateUserSubscriptionDto dto)
+        public async Task<UserSubscriptionResponseDto> CreateAsync(string userId, CreateUserSubscriptionDto dto)
         {
             var user = await _userRepository.GetByIdAsync(userId);
 
@@ -76,7 +76,7 @@ namespace Netflix.API.Services.UserSubscriptions
             return MapToResponseDto(userSubscriptions, plan.Name);
         }
 
-        public async Task<UserSubscriptionResponseDto> GetByIdAsync(long id)
+        public async Task<UserSubscriptionResponseDto> GetByIdAsync(string id)
         {
             var userSubscriptions = await _userSubscriptionRepository.GetByIdAsync(id);
             if(userSubscriptions == null)
@@ -86,7 +86,7 @@ namespace Netflix.API.Services.UserSubscriptions
             return MapToResponseDto(userSubscriptions, userSubscriptions.Plan.Name);
         }
 
-        public async Task<List<UserSubscriptionResponseDto>> GetByUserIdAsync(long userId)
+        public async Task<List<UserSubscriptionResponseDto>> GetByUserIdAsync(string userId)
         {
             var userSubscriptions = await _userSubscriptionRepository.GetByUserIdAsync(userId);
             if (userSubscriptions.Count == 0)
@@ -96,7 +96,7 @@ namespace Netflix.API.Services.UserSubscriptions
             return userSubscriptions.Select(us => MapToResponseDto(us, us.Plan.Name)).ToList();
         }
 
-        public async Task<UserSubscriptionResponseDto> GetActiveByUserIdAsync(long userId)
+        public async Task<UserSubscriptionResponseDto> GetActiveByUserIdAsync(string userId)
         {
             var userSubscriptions = await _userSubscriptionRepository.GetActiveByUserIdAsync(userId);
             if (userSubscriptions == null)
@@ -107,7 +107,7 @@ namespace Netflix.API.Services.UserSubscriptions
         }
 
         public async Task<UserSubscriptionResponseDto> UpdateAutoRenewAsync(
-    long userId, long id, UpdateUserSubscriptionDto dto)
+    string userId, string id, UpdateUserSubscriptionDto dto)
         {
             var userSubscriptions = await _userSubscriptionRepository.GetByIdAsync(id);
 
@@ -133,7 +133,7 @@ namespace Netflix.API.Services.UserSubscriptions
             return MapToResponseDto(userSubscriptions, userSubscriptions.Plan.Name);
         }
 
-        public async Task CancelAsync(long userId)
+        public async Task CancelAsync(string userId)
         {
             var userSubscriptions = await _userSubscriptionRepository.GetActiveByUserIdAsync(userId);
 

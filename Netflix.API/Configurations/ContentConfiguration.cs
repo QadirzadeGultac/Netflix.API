@@ -23,8 +23,8 @@ namespace Netflix.API.Configurations
             builder.Property(c => c.AgeRating).IsRequired().HasMaxLength(10);
             builder.Property(c => c.Language).IsRequired().HasMaxLength(50);
             builder.Property(c => c.ThumbnailUrl).IsRequired().HasMaxLength(500);
-            builder.Property(c => c.TrailerUrl).IsRequired().HasMaxLength(500);
-            builder.Property(c => c.VideoUrl).IsRequired().HasMaxLength(500);
+            builder.Property(c => c.TrailerUrl).IsRequired(false).HasMaxLength(500);
+            builder.Property(c => c.VideoUrl).IsRequired(false).HasMaxLength(500);
             builder.Property(c => c.Rating).IsRequired().HasPrecision(3, 1);
             builder.Property(c => c.CreatedAt).IsRequired();
         }

@@ -41,8 +41,8 @@ namespace Netflix.API.Controllers
             var result = await _planService.GetAllAsync();
             return Ok(result);
         }
-        [HttpGet("{id:long}")]
-        public async Task<IActionResult> GetById(long id)
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(string id)
         {
             try
             {
@@ -55,9 +55,9 @@ namespace Netflix.API.Controllers
             }
         }
 
-        [HttpPut("{id:long}")]
+        [HttpPut("{id}")]
         public async Task<IActionResult> Update(
-            long id,
+            string id,
             UpdateSubscriptionPlanDto dto)
         {
             try
@@ -75,8 +75,8 @@ namespace Netflix.API.Controllers
             }
         }
 
-        [HttpDelete("{id:long}")]
-        public async Task<IActionResult> Delete(long id)
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(string id)
         {
             try
             {

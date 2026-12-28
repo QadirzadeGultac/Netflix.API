@@ -12,17 +12,17 @@ namespace Netflix.API.Repositories.UserSubscriptions
             _context = context;
         }
 
-        public async Task<Models.UserSubscriptions?> GetByIdAsync(long id)
+        public async Task<Models.UserSubscriptions?> GetByIdAsync(string id)
         {
             return await _context.UserSubscriptions.Include(us => us.Plan).FirstOrDefaultAsync(us => us.Id == id);
         }
 
-        public async Task<List<Models.UserSubscriptions>> GetByUserIdAsync(long userId)
+        public async Task<List<Models.UserSubscriptions>> GetByUserIdAsync(string userId)
         {
             return await _context.UserSubscriptions.Include(us => us.Plan).Where(us => us.UserId == userId).ToListAsync();
         }
 
-        public async Task<Models.UserSubscriptions?> GetActiveByUserIdAsync(long userId)
+        public async Task<Models.UserSubscriptions?> GetActiveByUserIdAsync(string userId)
         {
             return await _context.UserSubscriptions.Include(us => us.Plan).FirstOrDefaultAsync(us => us.UserId == userId && us.Status == "Active" && us.EndDate > DateTime.UtcNow);
         }

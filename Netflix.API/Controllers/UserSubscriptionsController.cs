@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Netflix.API.DTOs.UserSubscriptions;
 using Netflix.API.Services.UserSubscriptions;
+using System.Security.Claims;
 
 namespace Netflix.API.Controllers
 {
@@ -22,8 +23,7 @@ namespace Netflix.API.Controllers
         {
             try
             {
-                var userId = long.Parse(
-                    User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
                 var result = await _userSubscriptionService.CreateAsync(userId, dto);
 
                 return Ok(result);
@@ -43,8 +43,7 @@ namespace Netflix.API.Controllers
         {
             try
             {
-                var userId = long.Parse(
-                    User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
                 var result = await _userSubscriptionService.GetByUserIdAsync(userId);
 
@@ -61,8 +60,7 @@ namespace Netflix.API.Controllers
         {
             try
             {
-                var userId = long.Parse(
-                    User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
                 var result = await _userSubscriptionService.GetActiveByUserIdAsync(userId);
                 return Ok(result);
             }
@@ -73,13 +71,12 @@ namespace Netflix.API.Controllers
             }
         }
 
-        [HttpPut("{id:long}/auto-renew")]
-        public async Task<IActionResult> UpdateAutoRenew(long id, UpdateUserSubscriptionDto dto)
+        [HttpPut("{id}/auto-renew")]
+        public async Task<IActionResult> UpdateAutoRenew(string id, UpdateUserSubscriptionDto dto)
         {
             try
             {
-                var userId = long.Parse(
-                    User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
                 var result = await _userSubscriptionService.UpdateAutoRenewAsync(userId, id, dto);
                 return Ok(result);
@@ -104,8 +101,7 @@ namespace Netflix.API.Controllers
         {
             try
             {
-                var userId = long.Parse(
-                    User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
                 await _userSubscriptionService.CancelAsync(userId);
 

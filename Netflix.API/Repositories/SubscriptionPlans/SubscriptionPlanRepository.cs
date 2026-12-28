@@ -12,7 +12,7 @@ namespace Netflix.API.Repositories.SubscriptionPlans
             _context = context;
         }
 
-        public async Task<Models.SubscriptionPlans?> GetByIdAsync(long id)
+        public async Task<Models.SubscriptionPlans?> GetByIdAsync(string id)
         {
             return await _context.SubscriptionPlans.FirstOrDefaultAsync(p => p.Id == id);
         }

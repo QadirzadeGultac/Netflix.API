@@ -17,14 +17,21 @@ namespace Netflix.API.Services.Jwt
             _configuration = configuration;
         }
 
+
         // Access Token
         public string GenerateToken(Models.Users user)
         {
-            var jwtSettings = _configuration.GetSection("Jwt");
+            var secretKey = _configuration["Jwt:Key"];
+
+            Console.WriteLine(
+                $"SERVICE JWT KEY LENGTH: {Encoding.UTF8.GetByteCount(secretKey ?? "")} bytes"
+            );
 
             var key = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(jwtSettings["Key"]!)
-            );
+    Encoding.UTF8.GetBytes(secretKey!)
+);
+            var jwtSettings = _configuration.GetSection("Jwt");
+
 
             var credentials = new SigningCredentials(
                 key,

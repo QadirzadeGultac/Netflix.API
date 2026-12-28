@@ -11,13 +11,13 @@ namespace Netflix.API.Repositories.Profiles
         {
             _context = context;
         }
-        public async Task<Models.Profiles?> GetByIdAsync(long id)
+        public async Task<Models.Profiles?> GetByIdAsync(string id)
         {
             return await _context.Profiles
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
 
-        public async Task<List<Models.Profiles>> GetByUserIdAsync(long userId)
+        public async Task<List<Models.Profiles>> GetByUserIdAsync(string userId)
         {
             return await _context.Profiles.Where(p => p.UserId == userId).ToListAsync();
         }

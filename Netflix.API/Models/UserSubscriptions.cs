@@ -2,10 +2,10 @@
 {
     public class UserSubscriptions
     {
-        public long Id { get; set; }
-        public long UserId { get; set; }
-        public long PlanId { get; set; }
-        public long CardDataId { get; set; }
+        public string Id { get; set; } = Guid.NewGuid().ToString();
+        public string UserId { get; set; } = string.Empty;
+        public string PlanId { get; set; } = string.Empty;
+        public string CardDataId { get; set; } = string.Empty;
         public string Status { get; set; } = string.Empty;
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }

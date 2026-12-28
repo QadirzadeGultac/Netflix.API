@@ -12,7 +12,7 @@ namespace Netflix.API.Repositories.Users
             _context = context;
         }
 
-        public async Task<UserEntity?> GetByIdAsync(long id)
+        public async Task<UserEntity?> GetByIdAsync(string id)
         {
             return await _context.Users.FirstOrDefaultAsync(u => u.Id == id);
         }

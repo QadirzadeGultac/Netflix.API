@@ -4,9 +4,9 @@ namespace Netflix.API.Models
 {
     public class Watchlist
     {
-        public long Id { get; set; }
-        public long ProfileId { get; set; }
-        public long ContentId { get; set; }
+        public string Id { get; set; } = Guid.NewGuid().ToString();
+        public string ProfileId { get; set; } = string.Empty;
+        public string ContentId { get; set; } = string.Empty;
         public DateTime AddedAt { get; set; } = DateTime.UtcNow;
 
         public Profiles Profile { get; set; } = null!;

@@ -18,16 +18,16 @@ namespace Netflix.API.Controllers
             _profileService = profileService;
         }
 
-        private long GetCurrentUserId()
+        private string GetCurrentUserId()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            if (!long.TryParse(userId, out var currentUserId))
+            if (string.IsNullOrEmpty(userId))
             {
                 throw new UnauthorizedAccessException("Invalid user token.");
             }
 
-            return currentUserId;
+            return userId;
         }
 
         [HttpPost]
@@ -60,8 +60,8 @@ namespace Netflix.API.Controllers
             return Ok(result);
         }
 
-        [HttpGet("{id:long}")]
-        public async Task<IActionResult> GetById(long id)
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(string id)
         {
             var userId = GetCurrentUserId();
             try
@@ -75,9 +75,9 @@ namespace Netflix.API.Controllers
             }
         }
 
-        [HttpPut("{id:long}")]
+        [HttpPut("{id}")]
         public async Task<IActionResult> Update(
-            long id, UpdateProfileDto dto)
+            string id, UpdateProfileDto dto)
         {
             var userId = GetCurrentUserId();
             try
@@ -91,8 +91,8 @@ namespace Netflix.API.Controllers
             }
         }
 
-        [HttpDelete("{id:long}")]
-        public async Task<IActionResult> Delete(long id)
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(string id)
         {
             var userId = GetCurrentUserId();
             try

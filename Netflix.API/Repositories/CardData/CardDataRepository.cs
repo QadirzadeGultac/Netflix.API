@@ -12,12 +12,12 @@ namespace Netflix.API.Repositories.CardData
             _context = context;
         }
 
-        public async Task<Models.CardData?> GetByIdAsync(long id)
+        public async Task<Models.CardData?> GetByIdAsync(string id)
         {
             return await _context.CardData.FirstOrDefaultAsync(x => x.Id == id);
         }
 
-        public async Task<List<Models.CardData>> GetByUserIdAsync(long userId)
+        public async Task<List<Models.CardData>> GetByUserIdAsync(string userId)
         {
             return await _context.CardData.Where(x => x.UserId == userId).ToListAsync();
         }

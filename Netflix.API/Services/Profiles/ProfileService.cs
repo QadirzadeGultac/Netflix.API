@@ -17,7 +17,7 @@ namespace Netflix.API.Services.Profiles
         }
 
         public async Task<ProfileResponseDto> CreateAsync(
-            long userId, CreateProfileDto dto)
+            string userId, CreateProfileDto dto)
         {
             var user = await _userRepository.GetByIdAsync(userId);
             
@@ -53,14 +53,14 @@ namespace Netflix.API.Services.Profiles
         }
 
 
-        public async Task<List<ProfileResponseDto>> GetByUserIdAsync(long userId)
+        public async Task<List<ProfileResponseDto>> GetByUserIdAsync(string userId)
         {
             var profiles = await _profileRepository.GetByUserIdAsync(userId);
 
             return profiles.Select(MapToResponseDto).ToList();
         }
 
-        public async Task<ProfileResponseDto> GetByIdAsync(long id,long userId)
+        public async Task<ProfileResponseDto> GetByIdAsync(string id, string userId)
         {
             var profiles = await _profileRepository.GetByIdAsync(id);
            
@@ -72,7 +72,7 @@ namespace Netflix.API.Services.Profiles
         }
 
         public async Task<ProfileResponseDto> UpdateAsync(
-    long id, long userId, UpdateProfileDto dto)
+    string id, string userId, UpdateProfileDto dto)
         {
             var profile = await _profileRepository.GetByIdAsync(id);
 
@@ -102,7 +102,7 @@ namespace Netflix.API.Services.Profiles
             return MapToResponseDto(profile);
         }
 
-        public async Task DeleteAsync(long id, long userId)
+        public async Task DeleteAsync(string id, string userId)
         {
             var profile = await _profileRepository.GetByIdAsync(id);
 
