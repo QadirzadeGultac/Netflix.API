@@ -4,11 +4,12 @@ using Netflix.API.DTOs.WatchHistory;
 using Netflix.API.Services.WatchHistory;
 using System.Security.Claims;
 
-namespace Netflix.API.Controllers
+namespace Netflix.API.Controllers.User
 {
     [ApiController]
-    [Authorize]
+    [Authorize(Roles = "User")]
     [Route("api/watch-history")]
+    [ApiExplorerSettings(GroupName = "User")]
     public class WatchHistoryController : ControllerBase
     {
         private readonly WatchHistoryService _watchHistoryService;

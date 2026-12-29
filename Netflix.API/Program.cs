@@ -1,4 +1,4 @@
-
+﻿
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -44,8 +44,6 @@ builder.Services.AddScoped<PaymentRepository>();
 builder.Services.AddScoped<ContentRepository>();
 builder.Services.AddScoped<ContentGenreRepository>();
 builder.Services.AddScoped<GenreRepository>();
-builder.Services.AddScoped<GenreRepository>();
-builder.Services.AddScoped<ContentGenreRepository>();
 builder.Services.AddScoped<WatchlistRepository>();
 builder.Services.AddScoped<EpisodeRepository>();
 builder.Services.AddScoped<WatchHistoryRepository>();
@@ -95,36 +93,61 @@ builder.Services
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(key),
 
+            RoleClaimType = System.Security.Claims.ClaimTypes.Role,
+
             ClockSkew = TimeSpan.Zero
         };
     });
 
 builder.Services.AddSwaggerGen(options =>
 {
-    options.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+    // User Swagger
+    options.SwaggerDoc("User", new Microsoft.OpenApi.Models.OpenApiInfo
     {
-        Name = "Authorization",
-        Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
-        Scheme = "Bearer",
-        BearerFormat = "JWT",
-        In = Microsoft.OpenApi.Models.ParameterLocation.Header,
-        Description = "JWT token daxil edin."
+        Title = "Netflix User API",
+        Version = "v1"
     });
 
-    options.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
+    // Admin Swagger
+    options.SwaggerDoc("Admin", new Microsoft.OpenApi.Models.OpenApiInfo
     {
-        {
-            new Microsoft.OpenApi.Models.OpenApiSecurityScheme
-            {
-                Reference = new Microsoft.OpenApi.Models.OpenApiReference
-                {
-                    Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                }
-            },
-            Array.Empty<string>()
-        }
+        Title = "Netflix Admin API",
+        Version = "v1"
     });
+
+    // Endpoint-ləri qruplara ayırırıq
+    options.DocInclusionPredicate((documentName, apiDescription) =>
+    {
+        return apiDescription.GroupName == documentName;
+    });
+
+    // JWT
+    options.AddSecurityDefinition("Bearer",
+        new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+        {
+            Name = "Authorization",
+            Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
+            Scheme = "Bearer",
+            BearerFormat = "JWT",
+            In = Microsoft.OpenApi.Models.ParameterLocation.Header,
+            Description = "JWT token daxil edin."
+        });
+
+    options.AddSecurityRequirement(
+        new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
+        {
+            {
+                new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+                {
+                    Reference = new Microsoft.OpenApi.Models.OpenApiReference
+                    {
+                        Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
+                        Id = "Bearer"
+                    }
+                },
+                Array.Empty<string>()
+            }
+        });
 });
 
 
@@ -133,16 +156,20 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
 var app = builder.Build();
-
+await AdminSeeder.SeedAsync(app.Services, app.Configuration);
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/swagger/User/swagger.json", "Netflix User API");
+        options.SwaggerEndpoint("/swagger/Admin/swagger.json", "Netflix Admin API");
+    });
 }
 
 app.UseHttpsRedirection();
 
-// Authentication m�tl?q Authorization-dan ?vv?l olmal?d?r
 app.UseAuthentication();
 app.UseAuthorization();
 

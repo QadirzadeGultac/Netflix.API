@@ -4,9 +4,10 @@ using Netflix.API.DTOs.Profiles;
 using Netflix.API.Services.Profiles;
 using System.Security.Claims;
 
-namespace Netflix.API.Controllers
+namespace Netflix.API.Controllers.User
 {
-    [Authorize]
+    [Authorize(Roles = "User")]
+    [ApiExplorerSettings(GroupName = "User")]
     [ApiController]
     [Route("api/profiles")]
     public class ProfilesController : ControllerBase
@@ -31,7 +32,7 @@ namespace Netflix.API.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(CreateProfileDto dto)
+        public async Task<IActionResult> Create([FromBody] CreateProfileDto dto)
         {
             var userId = GetCurrentUserId();
             try
@@ -77,7 +78,7 @@ namespace Netflix.API.Controllers
 
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(
-            string id, UpdateProfileDto dto)
+            string id, [FromBody] UpdateProfileDto dto)
         {
             var userId = GetCurrentUserId();
             try

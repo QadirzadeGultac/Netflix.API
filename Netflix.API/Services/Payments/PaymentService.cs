@@ -2,7 +2,6 @@
 using Netflix.API.Repositories.CardData;
 using Netflix.API.Repositories.Payments;
 using Netflix.API.Repositories.UserSubscriptions;
-using System.Linq;
 
 namespace Netflix.API.Services.Payments
 {
@@ -100,10 +99,12 @@ namespace Netflix.API.Services.Payments
             };
         }
 
-        public async Task<List<PaymentResponseDto>> GetByUserSubscriptionIdAsync(string subscriptionId, string userId)
+        public async Task<List<PaymentResponseDto>> GetByUserSubscriptionIdAsync(
+    string subscriptionId,
+    string userId)
         {
-
-            var subscription = await _userSubscriptionRepository.GetByIdAsync(subscriptionId);
+            var subscription =
+                await _userSubscriptionRepository.GetByIdAsync(subscriptionId);
 
             if (subscription == null)
             {
@@ -112,15 +113,13 @@ namespace Netflix.API.Services.Payments
 
             if (subscription.UserId != userId)
             {
-                throw new UnauthorizedAccessException("Bu abunəliyə giriş icazəniz yoxdur.");
+                throw new UnauthorizedAccessException(
+                    "Bu abunəliyə giriş icazəniz yoxdur.");
             }
 
-            var payments = await _paymentRepository.GetByUserSubscriptionIdAsync(subscriptionId);
+            var payments =
+                await _paymentRepository.GetByUserSubscriptionIdAsync(subscriptionId);
 
-            if (payments.Count == 0)
-            {
-                throw new KeyNotFoundException("Bu abunəliyə aid ödəniş tapılmadı.");
-            }
             return payments.Select(payment => new PaymentResponseDto
             {
                 Id = payment.Id,
@@ -154,18 +153,21 @@ namespace Netflix.API.Services.Payments
                 throw new InvalidOperationException("Abunəlik aktiv deyil.");
             }
             var now = DateTime.UtcNow;
+
             subscription.StartDate = now;
-            if(subscription.Plan.BillingCycle == "Monthly")
+
+            if (subscription.Plan.BillingCycle == "Monthly")
             {
-                subscription.EndDate = subscription .StartDate.AddMonths(1);
+                subscription.EndDate = now.AddMonths(1);
             }
-            else if(subscription.Plan.BillingCycle == "Yearly")
+            else if (subscription.Plan.BillingCycle == "Yearly")
             {
-                subscription.EndDate = subscription.StartDate.AddYears(1);
+                subscription.EndDate = now.AddYears(1);
             }
             else
             {
-                throw new InvalidOperationException("BillingCycle dəyəri düzgün deyil.");
+                throw new InvalidOperationException(
+                    "BillingCycle dəyəri düzgün deyil.");
             }
             payment.Status = "Succeeded";
             payment.PaidAt = now;

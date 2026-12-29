@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Netflix.API.DTOs.SubscriptionPlans;
 using Netflix.API.Services.SubscriptionPlans;
 
@@ -10,14 +12,16 @@ namespace Netflix.API.Controllers
     {
         private readonly SubscriptionPlanService _planService;
 
-        public SubscriptionPlansController(SubscriptionPlanService planService)
+        public SubscriptionPlansController(
+            SubscriptionPlanService planService)
         {
             _planService = planService;
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create(
-            CreateSubscriptionPlanDto dto)
+            [FromBody] CreateSubscriptionPlanDto dto)
         {
             try
             {
@@ -27,7 +31,7 @@ namespace Netflix.API.Controllers
                     nameof(GetById),
                     new { id = result.Id },
                     result
-                    );
+                );
             }
             catch (InvalidOperationException ex)
             {
@@ -35,12 +39,15 @@ namespace Netflix.API.Controllers
             }
         }
 
+        [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
             var result = await _planService.GetAllAsync();
             return Ok(result);
         }
+
+        [AllowAnonymous]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(string id)
         {
@@ -49,16 +56,17 @@ namespace Netflix.API.Controllers
                 var result = await _planService.GetByIdAsync(id);
                 return Ok(result);
             }
-            catch(KeyNotFoundException ex)
+            catch (KeyNotFoundException ex)
             {
                 return NotFound(new { message = ex.Message });
             }
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(
             string id,
-            UpdateSubscriptionPlanDto dto)
+            [FromBody] UpdateSubscriptionPlanDto dto)
         {
             try
             {
@@ -69,12 +77,13 @@ namespace Netflix.API.Controllers
             {
                 return NotFound(new { message = ex.Message });
             }
-            catch(InvalidOperationException ex)
+            catch (InvalidOperationException ex)
             {
                 return Conflict(new { message = ex.Message });
             }
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(string id)
         {

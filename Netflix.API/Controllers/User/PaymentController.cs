@@ -4,9 +4,10 @@ using Netflix.API.DTOs.Payments;
 using Netflix.API.Services.Payments;
 using System.Security.Claims;
 
-namespace Netflix.API.Controllers
+namespace Netflix.API.Controllers.User
 {
-    [Authorize]
+    [Authorize(Roles = "User")]
+    [ApiExplorerSettings(GroupName = "User")]
     [ApiController]
     [Route("api/payments")]
     public class PaymentController : ControllerBase
@@ -64,7 +65,7 @@ namespace Netflix.API.Controllers
         }
 
         [HttpGet("subscription/{subscriptionId}")]
-        public async Task<IActionResult> GetByPayments(string subscriptionId)
+        public async Task<IActionResult> GetBySubscriptionId(string subscriptionId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
             try

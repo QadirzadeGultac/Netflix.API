@@ -379,14 +379,14 @@ namespace Netflix.API.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("EndDate")
+                    b.Property<DateTime?>("EndDate")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("PlanId")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("StartDate")
+                    b.Property<DateTime?>("StartDate")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Status")
@@ -443,6 +443,13 @@ namespace Netflix.API.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("User");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -450,6 +457,10 @@ namespace Netflix.API.Migrations
 
                     b.HasIndex("Email")
                         .IsUnique();
+
+                    b.HasIndex("Role")
+                        .IsUnique()
+                        .HasFilter("\"Role\" = 'Admin'");
 
                     b.ToTable("Users", (string)null);
                 });
@@ -627,7 +638,7 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.WatchHistory", b =>
                 {
-                    b.HasOne("Netflix.API.Models.Contents", "Contents")
+                    b.HasOne("Netflix.API.Models.Contents", "Content")
                         .WithMany("WatchHistory")
                         .HasForeignKey("ContentId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -638,17 +649,17 @@ namespace Netflix.API.Migrations
                         .HasForeignKey("EpisodeId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Netflix.API.Models.Profiles", "Profiles")
+                    b.HasOne("Netflix.API.Models.Profiles", "Profile")
                         .WithMany("WatchHistory")
                         .HasForeignKey("ProfileId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Contents");
+                    b.Navigation("Content");
 
                     b.Navigation("Episode");
 
-                    b.Navigation("Profiles");
+                    b.Navigation("Profile");
                 });
 
             modelBuilder.Entity("Netflix.API.Models.Watchlist", b =>

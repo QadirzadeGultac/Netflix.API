@@ -65,8 +65,8 @@ namespace Netflix.API.Services.UserSubscriptions
                 PlanId = plan.Id,
                 CardDataId = cardData.Id,
                 Status = "Pending",
-                StartDate = now,
-                EndDate = now,
+                StartDate = null,
+                EndDate = null,
                 AutoRenew = dto.AutoRenew,
                 CanceledAt = null
             };
@@ -76,24 +76,34 @@ namespace Netflix.API.Services.UserSubscriptions
             return MapToResponseDto(userSubscriptions, plan.Name);
         }
 
-        public async Task<UserSubscriptionResponseDto> GetByIdAsync(string id)
+        public async Task<UserSubscriptionResponseDto> GetByIdAsync(
+    string id,
+    string userId)
         {
-            var userSubscriptions = await _userSubscriptionRepository.GetByIdAsync(id);
-            if(userSubscriptions == null)
+            var userSubscription = await _userSubscriptionRepository.GetByIdAsync(id);
+
+            if (userSubscription == null)
             {
                 throw new KeyNotFoundException("Abunəlik tapılmadı.");
             }
-            return MapToResponseDto(userSubscriptions, userSubscriptions.Plan.Name);
+
+            if (userSubscription.UserId != userId)
+            {
+                throw new UnauthorizedAccessException(
+                    "Bu abunəliyə giriş icazəniz yoxdur.");
+            }
+
+            return MapToResponseDto(userSubscription, userSubscription.Plan.Name);
         }
 
         public async Task<List<UserSubscriptionResponseDto>> GetByUserIdAsync(string userId)
         {
-            var userSubscriptions = await _userSubscriptionRepository.GetByUserIdAsync(userId);
-            if (userSubscriptions.Count == 0)
-            {
-                throw new KeyNotFoundException("İstifadəçinin heç bir abunəliyi tapılmadı.");
-            }
-            return userSubscriptions.Select(us => MapToResponseDto(us, us.Plan.Name)).ToList();
+            var userSubscriptions =
+                await _userSubscriptionRepository.GetByUserIdAsync(userId);
+
+            return userSubscriptions
+                .Select(us => MapToResponseDto(us, us.Plan.Name))
+                .ToList();
         }
 
         public async Task<UserSubscriptionResponseDto> GetActiveByUserIdAsync(string userId)

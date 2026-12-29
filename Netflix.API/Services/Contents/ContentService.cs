@@ -14,18 +14,26 @@ namespace Netflix.API.Services.Contents
 
         public async Task<ContentResponseDto> CreateAsync(CreateContentDto dto)
         {
+            ValidateContent(
+               dto.Name,
+               dto.Descriptions,
+               dto.ContentType,
+               dto.ReleaseYear,
+               dto.DurationMinutes,
+               dto.AgeRating,
+               dto.Language);
             var content = new Models.Contents
             {
-                Name = dto.Name,
-                Descriptions = dto.Descriptions,
-                ContentType = dto.ContentType,
+                Name = dto.Name.Trim(),
+                Descriptions = dto.Descriptions.Trim(),
+                ContentType = dto.ContentType.Trim(),
                 ReleaseYear = dto.ReleaseYear,
                 DurationMinutes = dto.DurationMinutes,
                 AgeRating = dto.AgeRating,
                 Language = dto.Language,
-                ThumbnailUrl = dto.ThumbnailUrl,
-                TrailerUrl = dto.TrailerUrl,
-                VideoUrl = dto.VideoUrl,
+                ThumbnailUrl = dto.ThumbnailUrl?.Trim(),
+                TrailerUrl = dto.TrailerUrl?.Trim(),
+                VideoUrl = dto.VideoUrl?.Trim(),
                 Rating = 0,
                 CreatedAt = DateTime.UtcNow,
             };
@@ -41,19 +49,27 @@ namespace Netflix.API.Services.Contents
 
         public async Task<ContentResponseDto> GetByIdAsync(string id)
         {
-            var contetns = await _content.GetByIdAsync(id);
-            if(contetns == null)
+            var content = await _content.GetByIdAsync(id);
+            if(content == null)
             {
                 throw new KeyNotFoundException("Kontent tapılmadı.");
             }
 
-            return MapToDto(contetns);
+            return MapToDto(content);
         }
 
         public async Task<ContentResponseDto> UpdateAsync(string id, UpdateContentDto dto)
         {
             var content = await _content.GetByIdAsync(id);
-            if(content == null)
+            ValidateContent(
+               dto.Name,
+               dto.Descriptions,
+               dto.ContentType,
+               dto.ReleaseYear,
+               dto.DurationMinutes,
+               dto.AgeRating,
+               dto.Language);
+            if (content == null)
             {
                 throw new KeyNotFoundException("Kontent tapılmadı.");
             }
@@ -99,6 +115,37 @@ namespace Netflix.API.Services.Contents
                 TrailerUrl = content.TrailerUrl,
                 Rating = content.Rating
             };
+        }
+        private static void ValidateContent(
+            string name,
+            string descriptions,
+            string contentType,
+            int releaseYear,
+            int? durationMinutes,
+            string ageRating,
+            string language)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new InvalidOperationException("Kontent adı boş ola bilməz.");
+
+            if (string.IsNullOrWhiteSpace(descriptions))
+                throw new InvalidOperationException("Kontent təsviri boş ola bilməz.");
+
+            if (string.IsNullOrWhiteSpace(contentType))
+                throw new InvalidOperationException("Kontent tipi boş ola bilməz.");
+
+            if (releaseYear < 1888 || releaseYear > DateTime.UtcNow.Year)
+                throw new InvalidOperationException("Buraxılış ili düzgün deyil.");
+
+            if (durationMinutes.HasValue && durationMinutes <= 0)
+                throw new InvalidOperationException(
+                    "Müddət 0-dan böyük olmalıdır.");
+
+            if (string.IsNullOrWhiteSpace(ageRating))
+                throw new InvalidOperationException("Yaş reytinqi boş ola bilməz.");
+
+            if (string.IsNullOrWhiteSpace(language))
+                throw new InvalidOperationException("Dil boş ola bilməz.");
         }
     }
 }

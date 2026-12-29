@@ -1,13 +1,15 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Infrastructure;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Netflix.API.DTOs.Contents;
 using Netflix.API.Services.Contents;
 
-namespace Netflix.API.Controllers
+namespace Netflix.API.Controllers.Admin
 {
+    [Authorize(Roles = "Admin")]
     [ApiController]
     [Route("api/contents")]
+    [ApiExplorerSettings(GroupName = "Admin")]
     public class ContentsController : ControllerBase
     {
         private readonly ContentService _contentService;

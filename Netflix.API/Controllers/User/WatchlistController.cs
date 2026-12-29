@@ -4,11 +4,12 @@ using Netflix.API.DTOs.Watchlist;
 using Netflix.API.Services.Watchlist;
 using System.Security.Claims;
 
-namespace Netflix.API.Controllers
+namespace Netflix.API.Controllers.User
 {
-    [Authorize]
+    [Authorize(Roles = "User")]
     [ApiController]
     [Route("api/watchlist")]
+    [ApiExplorerSettings(GroupName = "User")]
     public class WatchlistController : ControllerBase
     {
         private readonly WatchlistService _watchlistService;

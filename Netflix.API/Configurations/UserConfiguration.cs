@@ -19,12 +19,15 @@ namespace Netflix.API.Configurations
             builder.Property(u => u.LastName).IsRequired().HasMaxLength(100);
             builder.Property(u => u.Email).IsRequired().HasMaxLength(256);
             builder.Property(u => u.PasswordHash).IsRequired().HasMaxLength(500);
+            builder.Property(u => u.Role).IsRequired().HasMaxLength(20).HasDefaultValue("User");
             builder.Property(u => u.DateOfBirth).IsRequired(false);
             builder.Property(u => u.IsActive).IsRequired();
             builder.Property(u => u.CreatedAt).IsRequired();
             builder.Property(u => u.UpdatedAt).IsRequired();
 
             //Unique Email
+            // Only one Admin
+            builder.HasIndex(u => u.Role).IsUnique().HasFilter("\"Role\" = 'Admin'");
             builder.HasIndex(u => u.Email).IsUnique();
         }
     }

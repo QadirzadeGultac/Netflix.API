@@ -14,7 +14,9 @@ namespace Netflix.API.Repositories.SubscriptionPlans
 
         public async Task<Models.SubscriptionPlans?> GetByIdAsync(string id)
         {
-            return await _context.SubscriptionPlans.FirstOrDefaultAsync(p => p.Id == id);
+            return await _context.SubscriptionPlans
+       .Include(p => p.UserSubscriptions)
+       .FirstOrDefaultAsync(p => p.Id == id);
         }
 
         public async Task<List<Models.SubscriptionPlans>> GetAllAsync()

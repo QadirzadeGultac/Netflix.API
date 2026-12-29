@@ -47,6 +47,7 @@ namespace Netflix.API.Services.Users
                 FirstName = dto.FirstName,
                 LastName = dto.LastName,
                 Email = email,
+                Role = "User",
                 DateOfBirth = dto.DateOfBirth,
                 IsActive = true,
                 CreatedAt = DateTime.UtcNow,

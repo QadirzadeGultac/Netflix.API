@@ -4,11 +4,12 @@ using Netflix.API.DTOs.UserSubscriptions;
 using Netflix.API.Services.UserSubscriptions;
 using System.Security.Claims;
 
-namespace Netflix.API.Controllers
+namespace Netflix.API.Controllers.User
 {
-    [Authorize]
+    [Authorize(Roles = "User")]
     [ApiController]
     [Route("api/user-subscriptions")]
+    [ApiExplorerSettings(GroupName = "User")]
     public class UserSubscriptionsController : ControllerBase
     {
         private readonly UserSubscriptionService _userSubscriptionService;
@@ -19,7 +20,7 @@ namespace Netflix.API.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(CreateUserSubscriptionDto dto)
+        public async Task<IActionResult> Create([FromBody] CreateUserSubscriptionDto dto)
         {
             try
             {
@@ -41,18 +42,11 @@ namespace Netflix.API.Controllers
         [HttpGet("my-subscriptions")]
         public async Task<IActionResult> GetMySubscriptions()
         {
-            try
-            {
-                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-                var result = await _userSubscriptionService.GetByUserIdAsync(userId);
+            var result = await _userSubscriptionService.GetByUserIdAsync(userId);
 
-                return Ok(result);
-            }
-            catch (KeyNotFoundException ex)
-            {
-                return NotFound(new { message = ex.Message });
-            }
+            return Ok(result);
         }
 
         [HttpGet("active")]
@@ -72,7 +66,7 @@ namespace Netflix.API.Controllers
         }
 
         [HttpPut("{id}/auto-renew")]
-        public async Task<IActionResult> UpdateAutoRenew(string id, UpdateUserSubscriptionDto dto)
+        public async Task<IActionResult> UpdateAutoRenew(string id, [FromBody] UpdateUserSubscriptionDto dto)
         {
             try
             {

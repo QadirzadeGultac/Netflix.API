@@ -1,12 +1,13 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Netflix.API.DTOs.Users;
 using Netflix.API.Services.Users;
 
-namespace Netflix.API.Controllers
+namespace Netflix.API.Controllers.User
 {
-
     [ApiController]
     [Route("api/[controller]")]
+    [ApiExplorerSettings(GroupName = "User")]
     public class UsersController : ControllerBase
     {
         private readonly UserService _userService;
@@ -16,13 +17,13 @@ namespace Netflix.API.Controllers
             _userService = userService;
         }
 
+        [AllowAnonymous]
         [HttpPost("register")]
-        public async Task<IActionResult> Register(RegisterUserDto dto)
+        public async Task<IActionResult> Register([FromBody] RegisterUserDto dto)
         {
             try
             {
                 var result = await _userService.RegisterAsync(dto);
-
                 return Ok(result);
             }
             catch (InvalidOperationException ex)
@@ -31,13 +32,13 @@ namespace Netflix.API.Controllers
             }
         }
 
+        [AllowAnonymous]
         [HttpPost("login")]
-        public async Task<IActionResult> Login(LoginUserDto dto)
+        public async Task<IActionResult> Login([FromBody] LoginUserDto dto)
         {
             try
             {
                 var result = await _userService.LoginAsync(dto);
-
                 return Ok(result);
             }
             catch (UnauthorizedAccessException ex)

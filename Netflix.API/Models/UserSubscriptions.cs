@@ -7,8 +7,8 @@
         public string PlanId { get; set; } = string.Empty;
         public string CardDataId { get; set; } = string.Empty;
         public string Status { get; set; } = string.Empty;
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
+        public DateTime? StartDate { get; set; }
+        public DateTime? EndDate { get; set; }
         public bool AutoRenew { get; set; }
         public DateTime? CanceledAt { get; set; }
 

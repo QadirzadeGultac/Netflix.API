@@ -2,12 +2,13 @@
 using Microsoft.AspNetCore.Mvc;
 using Netflix.API.Services.Episodes;
 using Netflix.API.DTOs.Episodes;
-namespace Netflix.API.Controllers
+namespace Netflix.API.Controllers.Admin
 {
     
     [ApiController]
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     [Route("api/episodes")]
+    [ApiExplorerSettings(GroupName = "Admin")]
     public class EpisodeController : ControllerBase
     {
         private readonly EpisodeService _episodeService;
@@ -17,7 +18,7 @@ namespace Netflix.API.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(CreateEpisodeDto dto)
+        public async Task<IActionResult> Create([FromBody] CreateEpisodeDto dto)
         {
             var result = await _episodeService.CreateAsync(dto);
             if(result == null)
@@ -49,7 +50,7 @@ namespace Netflix.API.Controllers
             return Ok(result);
         }
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(string id, UpdateEpisodeDto dto)
+        public async Task<IActionResult> Update(string id, [FromBody] UpdateEpisodeDto dto)
         {
             var result = await _episodeService.UpdateAsync(id, dto);
             if (result == null)

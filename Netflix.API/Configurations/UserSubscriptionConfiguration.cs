@@ -19,8 +19,8 @@ namespace Netflix.API.Configurations
             builder.Property(s => s.PlanId).IsRequired();
             builder.Property(s => s.CardDataId).IsRequired();
             builder.Property(s => s.Status).IsRequired().HasMaxLength(20);
-            builder.Property(s => s.StartDate).IsRequired();
-            builder.Property(s => s.EndDate).IsRequired();
+            builder.Property(s => s.StartDate).IsRequired(false);
+            builder.Property(s => s.EndDate).IsRequired(false);
             builder.Property(s => s.AutoRenew).IsRequired();
             builder.Property(s => s.CanceledAt).IsRequired(false);
 

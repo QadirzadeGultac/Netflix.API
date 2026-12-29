@@ -21,5 +21,15 @@ namespace Netflix.API.Repositories.CardData
         {
             return await _context.CardData.Where(x => x.UserId == userId).ToListAsync();
         }
+        public async Task AddAsync(Models.CardData card)
+        {
+            await _context.CardData.AddAsync(card);
+            await _context.SaveChangesAsync();
+        }
+        public async Task DeleteAsync(Models.CardData card)
+        {
+            _context.CardData.Remove(card);
+            await _context.SaveChangesAsync();
+        }
     }
 }

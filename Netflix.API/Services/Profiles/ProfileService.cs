@@ -41,7 +41,7 @@ namespace Netflix.API.Services.Profiles
             var profile = new ProfileEntity
             {
                 UserId = userId,
-                Name = dto.Name.Trim(),
+                Name = profileName,
                 IsKids = dto.IsKids,
                 AvatarUrl = dto.AvatarUrl,
                 PinCode = dto.PinCode,

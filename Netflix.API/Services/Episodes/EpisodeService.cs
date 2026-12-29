@@ -17,6 +17,11 @@ namespace Netflix.API.Services.Episodes
 
         public async Task<EpisodeResponseDto?> CreateAsync(CreateEpisodeDto dto)
         {
+            ValidateEpisode(
+    dto.SeasonNumber,
+    dto.EpisodeNumber,
+    dto.Title,
+    dto.DurationMinutes);
             var content = await _contentRepository.GetByIdAsync(dto.ContentId);
             if(content == null)
             {
@@ -57,7 +62,12 @@ namespace Netflix.API.Services.Episodes
         public async Task<EpisodeResponseDto?> UpdateAsync(string id, UpdateEpisodeDto dto)
         {
             var episode = await _episodeRepository.GetByIdAsync(id);
-            if(episode == null)
+            ValidateEpisode(
+    dto.SeasonNumber,
+    dto.EpisodeNumber,
+    dto.Title,
+    dto.DurationMinutes);
+            if (episode == null)
             {
                 return null;
             }
@@ -100,6 +110,28 @@ namespace Netflix.API.Services.Episodes
                 ThumbnailUrl = episode.ThumbnailUrl,
                 ReleaseDate = episode.ReleaseDate
             };
+        }
+        private static void ValidateEpisode(
+    int seasonNumber,
+    int episodeNumber,
+    string title,
+    int? durationMinutes)
+        {
+            if (seasonNumber < 1)
+                throw new InvalidOperationException(
+                    "Mövsüm nömrəsi ən azı 1 olmalıdır.");
+
+            if (episodeNumber < 1)
+                throw new InvalidOperationException(
+                    "Bölüm nömrəsi ən azı 1 olmalıdır.");
+
+            if (string.IsNullOrWhiteSpace(title))
+                throw new InvalidOperationException(
+                    "Bölüm adı boş ola bilməz.");
+
+            if (durationMinutes.HasValue && durationMinutes <= 0)
+                throw new InvalidOperationException(
+                    "Bölüm müddəti 0-dan böyük olmalıdır.");
         }
     }
 }

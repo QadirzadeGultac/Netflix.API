@@ -3,11 +3,12 @@ using Microsoft.AspNetCore.Mvc;
 using Netflix.API.DTOs.ContentGenres;
 using Netflix.API.Services.ContentGenres;
 
-namespace Netflix.API.Controllers
+namespace Netflix.API.Controllers.Admin
 {
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     [ApiController]
     [Route("api/content-genres")]
+    [ApiExplorerSettings(GroupName = "Admin")]
     public class ContentGenreController : ControllerBase
     {
         private readonly ContentGenreService _contentGenreService;
@@ -18,7 +19,7 @@ namespace Netflix.API.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(AddContentGenreDto dto)
+        public async Task<IActionResult> Create([FromBody] AddContentGenreDto dto)
         {
             var contentGenre = await _contentGenreService.CreateAsync(dto);
 
