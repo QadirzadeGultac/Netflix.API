@@ -3,11 +3,11 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Netflix.API.Data;
-using Netflix.API.Models;
 using Netflix.API.Repositories.CardData;
 using Netflix.API.Repositories.ContentGenres;
 using Netflix.API.Repositories.Contents;
 using Netflix.API.Repositories.Episodes;
+using Netflix.API.Repositories.Favorites;
 using Netflix.API.Repositories.Genres;
 using Netflix.API.Repositories.Payments;
 using Netflix.API.Repositories.Profiles;
@@ -20,6 +20,7 @@ using Netflix.API.Repositories.Watchlist;
 using Netflix.API.Services.ContentGenres;
 using Netflix.API.Services.Contents;
 using Netflix.API.Services.Episodes;
+using Netflix.API.Services.Favorites;
 using Netflix.API.Services.Genres;
 using Netflix.API.Services.Jwt;
 using Netflix.API.Services.Payments;
@@ -47,6 +48,7 @@ builder.Services.AddScoped<GenreRepository>();
 builder.Services.AddScoped<WatchlistRepository>();
 builder.Services.AddScoped<EpisodeRepository>();
 builder.Services.AddScoped<WatchHistoryRepository>();
+builder.Services.AddScoped<FavoriteRepository>();
 
 // Services
 builder.Services.AddScoped<UserService>();
@@ -61,7 +63,7 @@ builder.Services.AddScoped<ContentGenreService>();
 builder.Services.AddScoped<WatchlistService>();
 builder.Services.AddScoped<EpisodeService>();
 builder.Services.AddScoped<WatchHistoryService>();
-
+builder.Services.AddScoped<FavoriteService>();
 // Database connection
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(

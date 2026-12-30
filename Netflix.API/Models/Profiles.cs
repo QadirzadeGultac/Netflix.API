@@ -14,6 +14,6 @@
 
         public ICollection<Watchlist> Watchlist { get; set; } = new List<Watchlist>();
         public ICollection<WatchHistory> WatchHistory { get; set; } = new List<WatchHistory>();
-
+        public ICollection<Favorite> Favorite { get; set; } = new List<Favorite>();
     }
 }

@@ -36,6 +36,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<Watchlist> Watchlists { get; set; }
 
     public DbSet<RefreshTokens> RefreshTokens { get; set; }
+    public DbSet<Favorite> Favorite { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

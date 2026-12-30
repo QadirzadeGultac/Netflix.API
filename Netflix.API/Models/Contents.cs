@@ -20,6 +20,6 @@
         public ICollection<WatchHistory> WatchHistory { get; set; } = new List<WatchHistory>();
         public ICollection<Episode> Episode { get; set; } = new List<Episode>();
         public ICollection<ContentGenres> ContentGenres { get; set; } = new List<ContentGenres>();
-
+        public ICollection<Favorite> Favorite { get; set; } = new List<Favorite>();
     }
 }

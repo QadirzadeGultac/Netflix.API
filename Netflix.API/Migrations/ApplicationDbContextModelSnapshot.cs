@@ -146,7 +146,7 @@ namespace Netflix.API.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Contents");
+                    b.ToTable("Contents", (string)null);
                 });
 
             modelBuilder.Entity("Netflix.API.Models.Episode", b =>
@@ -196,6 +196,32 @@ namespace Netflix.API.Migrations
                         .IsUnique();
 
                     b.ToTable("Episode", (string)null);
+                });
+
+            modelBuilder.Entity("Netflix.API.Models.Favorite", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ContentId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ProfileId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContentId");
+
+                    b.HasIndex("ProfileId", "ContentId")
+                        .IsUnique();
+
+                    b.ToTable("Favorite", (string)null);
                 });
 
             modelBuilder.Entity("Netflix.API.Models.Genres", b =>
@@ -568,6 +594,25 @@ namespace Netflix.API.Migrations
                     b.Navigation("Content");
                 });
 
+            modelBuilder.Entity("Netflix.API.Models.Favorite", b =>
+                {
+                    b.HasOne("Netflix.API.Models.Contents", "Content")
+                        .WithMany("Favorite")
+                        .HasForeignKey("ContentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Netflix.API.Models.Profiles", "Profile")
+                        .WithMany("Favorite")
+                        .HasForeignKey("ProfileId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Content");
+
+                    b.Navigation("Profile");
+                });
+
             modelBuilder.Entity("Netflix.API.Models.Payments", b =>
                 {
                     b.HasOne("Netflix.API.Models.CardData", "CardData")
@@ -694,6 +739,8 @@ namespace Netflix.API.Migrations
 
                     b.Navigation("Episode");
 
+                    b.Navigation("Favorite");
+
                     b.Navigation("WatchHistory");
 
                     b.Navigation("Watchlist");
@@ -711,6 +758,8 @@ namespace Netflix.API.Migrations
 
             modelBuilder.Entity("Netflix.API.Models.Profiles", b =>
                 {
+                    b.Navigation("Favorite");
+
                     b.Navigation("WatchHistory");
 
                     b.Navigation("Watchlist");

@@ -9,7 +9,7 @@ namespace Netflix.API.Configurations
         public void Configure(EntityTypeBuilder<Contents> builder)
         {
             //Table
-            builder.HasKey(c => c.Id);
+            builder.ToTable("Contents");
 
             //Primary Key
             builder.HasKey(c => c.Id);
